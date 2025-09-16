@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Be Eternal — Content Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <meta name="description" content="Content Development & Writing services — strategy, creative, blogs, e-books, email, website content, marketing & LinkedIn" />
+
+  <style>
+    :root{
+      --brand:#2e3d75;
+      --bg:#f7f9fc; /* white shade */
+      --glass-bg: rgba(255,255,255,0.72);
+      --glass-border: rgba(46,61,117,0.08);
+      --muted:#6b7280;
+      --radius:14px;
+      --max-width:1200px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    /* Box model & base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; padding:28px 20px; background:linear-gradient(180deg,var(--bg),#ffffff); color:#111827;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      display:flex; align-items:flex-start; justify-content:center;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .page{
+      width:100%; max-width:var(--max-width);
+    }
+
+    /* Header / topbar */
+    .topbar{
+      display:flex; align-items:center; gap:18px; margin-bottom:22px; flex-wrap:wrap;
+    }
+    .brand{
+      display:flex; align-items:center; gap:14px;
+      flex: 1 1 260px;
+    }
+    .logo{
+      width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg,var(--brand),#5462a3);
+      display:grid; place-items:center; color:#fff; font-weight:800; box-shadow:0 6px 18px rgba(46,61,117,0.12);
+      flex:0 0 auto;
+    }
+    .brand-text{line-height:1}
+    .brand-text h1{margin:0; font-size:clamp(16px,2.2vw,18px); color:var(--brand)}
+    .brand-text p{margin:2px 0 0 0; color:var(--muted); font-size:clamp(12px,1.6vw,13px)}
+
+    /* tabs */
+    .tabs{margin-left:auto; display:flex; gap:12px; flex-wrap:wrap}
+    .tab{
+      padding:10px 14px; border-radius:12px; background:var(--glass-bg); border:1px solid var(--glass-border);
+      cursor:pointer; font-weight:600; color:var(--brand); box-shadow:0 2px 8px rgba(46,61,117,0.04);
+      transition:transform .18s ease, box-shadow .18s ease; font-size:clamp(.85rem,1.6vw,.95rem);
+    }
+    .tab:hover{transform:translateY(-4px); box-shadow:0 10px 28px rgba(46,61,117,0.08)}
+    .tab.active{background:linear-gradient(180deg, #ffffff, rgba(255,255,255,0.86)); border-color:rgba(46,61,117,0.12)}
+
+    /* layout */
+    .grid{
+      display:grid; grid-template-columns: 1fr 360px; gap:22px; align-items:start;
+    }
+
+    /* left column cards */
+    .cards{
+      display:grid; gap:16px;
+    }
+
+    .glass{
+      background:var(--glass-bg); border-radius:var(--radius); padding:18px; border:1px solid var(--glass-border);
+      box-shadow:0 8px 30px rgba(18,23,45,0.06); backdrop-filter: blur(8px);
+      transition:transform .18s ease, box-shadow .18s ease, opacity .3s ease;
+    }
+    .glass:hover{transform:translateY(-6px); box-shadow:0 20px 40px rgba(46,61,117,0.12)}
+
+    .card-row{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+    .icon-wrap{width:64px; height:64px; border-radius:12px; display:grid; place-items:center;
+               background:linear-gradient(180deg,#fff,rgba(255,255,255,0.9)); border:1px solid rgba(46,61,117,0.04)}
+
+    .service-title{font-weight:700; color:var(--brand); margin:0 0 6px 0; font-size:clamp(16px,2vw,18px)}
+    .service-desc{margin:0; color:var(--muted); font-size:clamp(13px,1.6vw,14px)}
+
+    .actions{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
+    .btn{display:inline-flex; gap:8px; align-items:center; justify-content:center; padding:10px 14px; border-radius:10px;
+         font-weight:700; cursor:pointer; border:0; font-size:clamp(.85rem,1.6vw,.95rem)}
+    .btn.primary{background:var(--brand); color:#fff}
+    .btn.ghost{background:transparent; color:var(--brand); border:1px solid rgba(46,61,117,0.08)}
+    .btn.secondary{background:#fff; color:var(--brand); border:1px solid rgba(46,61,117,0.08)}
+
+    /* right column: player + CTA */
+    .right-col{position:sticky; top:28px; align-self:start}
+    .player-tile{background:#fff; border-radius:12px; padding:12px; border:1px solid rgba(46,61,117,0.06); box-shadow:0 8px 30px rgba(18,23,45,0.05)}
+    .player-head{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap}
+    .player-head h3{margin:0; font-size:clamp(14px,1.8vw,15px)}
+    .player-thumb{margin-top:12px; border-radius:10px; overflow:hidden}
+    .player-thumb .iframe-wrap{
+      background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 8px 24px rgba(46,61,117,0.06);
+      width:100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+    }
+    .player-thumb iframe{width:100%; height:100%; display:block; border:0}
+    .player-caption{font-size:clamp(12px,1.6vw,13px); color:var(--muted); margin-top:8px}
+
+    .cta-block{margin-top:16px; display:flex; flex-direction:column; gap:10px}
+
+    /* grid of service tiles */
+    .services-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+    .service-tile{padding:14px; border-radius:12px; background:var(--glass-bg); border:1px solid var(--glass-border);
+                  transition:transform .18s ease, box-shadow .18s ease; cursor:default}
+    .service-tile:hover{transform:translateY(-6px); box-shadow:0 18px 36px rgba(46,61,117,0.08)}
+    .service-tile:focus{outline:3px solid rgba(46,61,117,0.08); outline-offset:3px}
+
+    .small{font-size:clamp(12px,1.6vw,13px); color:var(--muted)}
+
+    /* hero decorative SVG */
+    .hero-ill{width:160px; height:80px; max-width:100%}
+
+    /* subtle focus states */
+    button:focus{outline:3px solid rgba(46,61,117,0.12); outline-offset:3px}
+
+    /* responsive breakpoints */
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr;}
+      .right-col{position:static}
+      .player-thumb .iframe-wrap{aspect-ratio: 16 / 9}
+    }
+
+    @media (max-width:640px){
+      body{padding:18px}
+      .logo{width:44px; height:44px}
+    }
+
+    @media (max-width:520px){
+      .brand-text h1{font-size:16px}
+      .player-thumb .iframe-wrap{aspect-ratio: 16 / 9}
+      .tab{padding:8px 10px}
+    }
+
+    /* simple in-view animation */
+    .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
+    .reveal.visible{opacity:1; transform:none}
+
+    /* reduced motion preference */
+    @media (prefers-reduced-motion: reduce){
+      .reveal{transition:none !important}
+      .tab, .service-tile, .glass { transition: none !important }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" role="main">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">BE</div>
+        <div class="brand-text">
+          <h1>Be Eternal — Content Services</h1>
+          <p>Content Development & Content Writing — strategy, creative, blogs, e-books, email, website content, marketing &amp; LinkedIn</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Service Sections">
+        <button class="tab active" data-target="dev" role="tab" aria-selected="true" aria-controls="dev">Content Development</button>
+        <button class="tab" data-target="write" role="tab" aria-selected="false" aria-controls="write">Content Writing</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="cards" aria-live="polite">
+        <!-- Content Development section (default visible) -->
+        <div id="dev" class="glass section reveal" role="tabpanel" aria-hidden="false">
+          <div class="card-row">
+            <div style="flex:1">
+              <h2 class="service-title">Content Development</h2>
+              <p class="service-desc">End-to-end planning and production: strategy, creative, writing and promotion — built to scale.</p>
+            </div>
+            <svg class="hero-ill" viewBox="0 0 120 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0" stop-color="#2e3d75" stop-opacity="0.85"/>
+                  <stop offset="1" stop-color="#5462a3" stop-opacity="0.6"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="6" width="96" height="44" rx="10" fill="url(#g1)" />
+              <circle cx="104" cy="18" r="10" fill="#f7f9fc" />
+              <rect x="4" y="12" width="60" height="8" rx="3" fill="#fff" opacity="0.85" />
+              <rect x="4" y="26" width="44" height="6" rx="3" fill="#fff" opacity="0.6" />
+            </svg>
+          </div>
+
+          <div style="margin-top:14px" class="services-grid">
+            <!-- A. Content Strategy -->
+            <article class="service-tile reveal" aria-labelledby="s1" tabindex="0">
+              <div class="card-row">
+                <div class="icon-wrap" aria-hidden="true">
+                  <!-- lightbulb -->
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 18h6" stroke="var(--brand)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10 22h4" stroke="var(--brand)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 2a6 6 0 00-4 10.6V15a2 2 0 002 2h4a2 2 0 002-2v-2.4A6 6 0 0012 2z" stroke="var(--brand)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 id="s1" class="service-title">A. Content Strategy</h3>
+                  <p class="service-desc">Audience research, funnel planning, topic clusters, content calendars and KPI mapping.</p>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn ghost" onclick="requestAudit()">Request Audit</button>
+                <button class="btn primary" onclick="startProject('strategy')">Get Started</button>
+              </div>
+            </article>
+
+            <!-- B. Creative Content -->
+            <article class="service-tile reveal" tabindex="0">
+              <div class="card-row">
+                <div class="icon-wrap" aria-hidden="true">
+                  <!-- paintbrush -->
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 21s4-1 6-3 7-7 9-9 3-4 3-4 0 5-4 9-8 7-9 9-3 0-5 0z" stroke="var(--brand)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="service-title">B. Creative Content</h3>
+                  <p class="service-desc">Campaign concepts, visual direction, branded stories and interactive ideas that turn heads.</p>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn ghost" onclick="viewCases()">View Cases</button>
+                <button class="btn primary" onclick="startProject('creative')">Book Creative Call</button>
+              </div>
+            </article>
+
+            <!-- C. Content Writing (overview) -->
+            <article class="service-tile reveal" tabindex="0">
+              <div class="card-row">
+                <div class="icon-wrap" aria-hidden="true">
+                  <!-- pen -->
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 21l3-3 10-10a2.5 2.5 0 013.5 0l.5.5a2.5 2.5 0 010 3.5L10 21 3 21z" stroke="var(--brand)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="service-title">C. Content Writing</h3>
+                  <p class="service-desc">Specialized writers across niches producing long-form, short-form and conversion-focused copy.</p>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn ghost" onclick="seePackages()">See Packages</button>
+                <button class="btn primary" onclick="startProject('writing')">Start Project</button>
+              </div>
+            </article>
+
+            <!-- D. Content Marketing -->
+            <article class="service-tile reveal" tabindex="0">
+              <div class="card-row">
+                <div class="icon-wrap" aria-hidden="true">
+                  <!-- megaphone -->
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 11v2a1 1 0 001 1h3l7 3V6L7 9H4a1 1 0 00-1 1z" stroke="var(--brand)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="service-title">D. Content Marketing</h3>
+                  <p class="service-desc">Distribution plans, paid + organic amplification, performance tracking and optimization.</p>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn ghost" onclick="viewCampaigns()">Campaigns</button>
+                <button class="btn primary" onclick="requestQuote('marketing')">Request Quote</button>
+              </div>
+            </article>
+
+            <!-- E. LinkedIn Content -->
+            <article class="service-tile reveal" tabindex="0">
+              <div class="card-row">
+                <div class="icon-wrap" aria-hidden="true">
+                  <!-- in logo -->
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="3" width="18" height="18" rx="3" stroke="var(--brand)" stroke-width="1.2" />
+                    <path d="M8 11v6" stroke="var(--brand)" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M8 9a1 1 0 110-2 1 1 0 010 2z" stroke="var(--brand)" stroke-width="1.2" />
+                    <path d="M12 11v6" stroke="var(--brand)" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M12 7v2" stroke="var(--brand)" stroke-width="1.2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="service-title">E. LinkedIn Content</h3>
+                  <p class="service-desc">Personal branding, thought leadership, newsletter strategy and lead-generation content for LinkedIn.</p>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn ghost" onclick="viewSamples()">View Samples</button>
+                <button class="btn primary" onclick="startProject('linkedin')">Let's Talk</button>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Content Writing section (hidden by default) -->
+        <div id="write" class="glass section reveal" style="display:none" role="tabpanel" aria-hidden="true">
+          <div class="card-row">
+            <div style="flex:1">
+              <h2 class="service-title">Content Writing</h2>
+              <p class="service-desc">Focused writing services — blogs, e-books, emails, AI-bulk &amp; website copy designed for conversion.</p>
+            </div>
+            <svg class="hero-ill" viewBox="0 0 120 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="0" y="6" width="96" height="44" rx="10" fill="#e9eefc" />
+              <circle cx="104" cy="18" r="10" fill="#fff" />
+            </svg>
+          </div>
+
+          <div style="margin-top:14px" class="services-grid">
+            <!-- a. Blogs/long form -->
+            <article class="service-tile reveal" tabindex="0">
+              <h4 class="service-title">a. Blogs / Long-form</h4>
+              <p class="small">SEO-friendly long reads, pillar posts, interviews and evergreen guides with research and citations.</p>
+              <div class="actions" style="margin-top:12px">
+                <button class="btn secondary" onclick="seeSamples('blogs')">See Samples</button>
+                <button class="btn primary" onclick="order('blog')">Order Blog</button>
+              </div>
+            </article>
+
+            <!-- b. E-books -->
+            <article class="service-tile reveal" tabindex="0">
+              <h4 class="service-title">b. E-books</h4>
+              <p class="small">Lead magnets, gated e-books and educational pieces — research, layout and editing included.</p>
+              <div class="actions" style="margin-top:12px">
+                <button class="btn secondary" onclick="viewTemplates()">View Templates</button>
+                <button class="btn primary" onclick="getQuote('ebook')">Get Quote</button>
+              </div>
+            </article>
+
+            <!-- c. Email content -->
+            <article class="service-tile reveal" tabindex="0">
+              <h4 class="service-title">c. Email Content</h4>
+              <p class="small">Drip sequences, newsletters, and conversion emails with A/B testing ideas and subject-line optimization.</p>
+              <div class="actions" style="margin-top:12px">
+                <button class="btn secondary" onclick="seeFlows()">See Flows</button>
+                <button class="btn primary" onclick="hireWriter('email')">Hire Writer</button>
+              </div>
+            </article>
+
+            <!-- d. AI bulk content -->
+            <article class="service-tile reveal" tabindex="0">
+              <h4 class="service-title">d. AI Bulk Content</h4>
+              <p class="small">High-volume content packages — edited and quality-checked. Ideal for scale-ready publishing calendars.</p>
+              <div class="actions" style="margin-top:12px">
+                <button class="btn secondary" onclick="viewPackages('ai')">Packages</button>
+                <button class="btn primary" onclick="scaleNow()">Scale Now</button>
+              </div>
+            </article>
+
+            <!-- e. Website content -->
+            <article class="service-tile reveal" tabindex="0">
+              <h4 class="service-title">e. Website Content</h4>
+              <p class="small">Homepage, product pages, landing copy and microcopy optimized for clarity and conversions.</p>
+              <div class="actions" style="margin-top:12px">
+                <button class="btn secondary" onclick="samplePages()">Sample Pages</button>
+                <button class="btn primary" onclick="startProject('website')">Start Project</button>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </section>
+
+      <aside class="right-col">
+        <div class="player-tile reveal">
+          <div class="player-head">
+            <h3 style="color:var(--brand)">Watch: Our Approach</h3>
+            <div class="small">2:46 • Overview</div>
+          </div>
+          <div class="player-thumb" aria-hidden="false">
+            <div class="iframe-wrap">
+              <!-- White YouTube player tile related to service (change ID below) -->
+              <iframe src="https://www.youtube.com/embed/ysz5S6PUM-U" title="Content Strategy Overview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+          <p class="player-caption">Short explainer about our content strategy process — blueprint, writing and distribution.</p>
+
+          <div class="cta-block">
+            <button class="btn primary" onclick="requestProposal()">Request Proposal</button>
+            <button class="btn ghost" onclick="downloadSheet()">Download Service Sheet</button>
+            <div style="display:flex; gap:8px; margin-top:6px; align-items:center">
+              <small class="small">Prefer a quick chat?</small>
+              <button class="btn" style="background:transparent; border:1px dashed rgba(46,61,117,0.08); padding:8px 10px; border-radius:8px" onclick="scheduleCall()">Schedule Call</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="glass reveal" style="padding:14px; margin-top:10px">
+          <h4 style="margin:0 0 6px 0; color:var(--brand)">Quick facts</h4>
+          <p class="small">Experienced writers, fast turnarounds, fixed-scope &amp; retainer plans available. Brand color: <strong style="color:var(--brand)">#2e3d75</strong></p>
+        </div>
+      </aside>
+    </div>
+
+    <footer style="margin-top:28px; text-align:center; color:var(--muted); font-size:13px">
+      © Be Eternal • Content services • Built for clarity — Need tweaks? Click any CTA or reply here.
+    </footer>
+  </main>
+
+  <script>
+    // Tab switching logic
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active'); t.setAttribute('aria-selected','false')});
+        btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+
+        const target = btn.dataset.target;
+        // hide all sections
+        document.querySelectorAll('.section').forEach(s => {
+          s.style.display = 'none';
+          s.setAttribute('aria-hidden', 'true');
+        });
+        // show the target
+        const el = document.getElementById(target);
+        if(el){
+          el.style.display = 'block';
+          el.setAttribute('aria-hidden', 'false');
+        }
+        // reveal any in-view elements immediately
+        revealVisible();
+        // smooth scroll to top of main area for better UX on small screens
+        window.scrollTo({top:0, behavior:'smooth'});
+      })
+    });
+
+    // Keyboard support for tabs (Arrow navigation)
+    document.querySelectorAll('.tab').forEach(t=>{
+      t.addEventListener('keydown', (e)=>{
+        if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+          const tabs = Array.from(document.querySelectorAll('.tab'));
+          const idx = tabs.indexOf(e.target);
+          const next = e.key === 'ArrowRight' ? tabs[(idx+1)%tabs.length] : tabs[(idx-1+tabs.length)%tabs.length];
+          next.focus(); next.click();
+        }
+      })
+    });
+
+    // Intersection observer for reveal animations
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {threshold: 0.12});
+
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    function revealVisible(){
+      document.querySelectorAll('.reveal').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if(rect.top < (window.innerHeight || document.documentElement.clientHeight)) el.classList.add('visible');
+      });
+    }
+
+    // Demo CTA functions (replace with real actions)
+    function requestAudit(){ alert('Request Audit — we will contact you shortly.'); }
+    function startProject(type){ alert('Start Project: ' + type); }
+    function seePackages(){ alert('Showing packages...'); }
+    function viewCases(){ alert('Opening case studies...'); }
+    function viewCampaigns(){ alert('Viewing campaigns...'); }
+    function viewSamples(){ alert('Showing LinkedIn samples...'); }
+    function seeSamples(which){ alert('Showing samples for: ' + which); }
+    function order(which){ alert('Order placed for: ' + which); }
+    function viewTemplates(){ alert('Opening e-book templates...'); }
+    function getQuote(which){ alert('Requesting quote for: ' + which); }
+    function seeFlows(){ alert('Displaying email flows...'); }
+    function hireWriter(which){ alert('Hiring a writer for: ' + which); }
+    function viewPackages(which){ alert('Viewing packages: ' + which); }
+    function scaleNow(){ alert('Scaling with AI bulk packages...'); }
+    function samplePages(){ alert('Showing sample pages...'); }
+
+    function requestProposal(){ alert('Proposal requested — check your email.'); }
+    function scheduleCall(){ alert('Opening scheduler...'); }
+
+    // Download service sheet — opens print-friendly window
+    function downloadSheet(){
+      const html = `<!doctype html><html><head><meta charset="utf-8"><title>Be Eternal — Service Sheet</title>
+        <style>body{font-family:Inter,Arial;padding:28px;color:#111} h1{color:#2e3d75}</style></head>
+        <body><h1>Be Eternal — Service Sheet</h1><p>Content Development & Writing — summary sheet</p>
+        <ul><li>Content Strategy</li><li>Creative Content</li><li>Content Writing (blogs, e-books, email, website)</li>
+        <li>Content Marketing</li><li>LinkedIn Content</li></ul><p>Brand color: #2e3d75</p></body></html>`;
+      const w = window.open('about:blank', '_blank');
+      if(!w){
+        alert('Popup blocked — please allow popups to download the service sheet.');
+        return;
+      }
+      w.document.write(html);
+      w.document.close();
+      w.focus();
+    }
+
+    // ensure initial reveal pass
+    window.addEventListener('load', () => { revealVisible(); });
+
+    // accessibility: allow Enter key on card actions (service-tile is now focusable)
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter' && document.activeElement && document.activeElement.classList.contains('service-tile')){
+        const btn = document.activeElement.querySelector('.btn.primary');
+        if(btn) btn.click();
+      }
+    });
+  </script>
+</body>
+</html>
